@@ -34,7 +34,7 @@ jobs:
       SHIPWICK_AGENT_URL: ${{ secrets.SHIPWICK_E2E_URL }}
       SHIPWICK_AGENT_TOKEN: ${{ secrets.SHIPWICK_E2E_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: The secrets are set
         run: |
@@ -42,7 +42,7 @@ jobs:
           test -n "$SHIPWICK_AGENT_TOKEN" || { echo "::error::SHIPWICK_E2E_TOKEN is not set in this repository's secrets"; exit 1; }
 
       - name: The values the deployment fills in
-        run: printf 'WHOAMI_VERSION=v1.11\nRUN_ID=%s\n' "$GITHUB_RUN_ID" > test/e2e/values.env
+        run: printf 'WHOAMI_VERSION=v1.12\nRUN_ID=%s\n' "$GITHUB_RUN_ID" > test/e2e/values.env
 
       - uses: ./
         id: deploy
@@ -54,7 +54,7 @@ jobs:
           version: ${{ inputs.version }}
 
       - name: The action reports what it deployed
-        run: test "${{ steps.deploy.outputs.version }}" = "v1.11"
+        run: test "${{ steps.deploy.outputs.version }}" = "v1.12"
 
       - name: The server runs it
         run: |
@@ -79,4 +79,4 @@ jobs:
           test "${{ steps.refused.outcome }}" = "failure" || { echo "::error::deploying an image that does not exist succeeded"; exit 1; }
           shipwick status action-e2e | tee status.txt
           grep -q "HEALTHY" status.txt
-          grep -q "v1.11" status.txt
+          grep -q "v1.12" status.txt
