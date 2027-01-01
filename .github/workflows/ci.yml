@@ -14,7 +14,7 @@ jobs:
     name: shellcheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: bash -n scripts/deploy.sh
       - run: shellcheck scripts/deploy.sh
 
@@ -28,9 +28,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
-        version: [v1.0.0, ""]
+        version: [v1.1.0, ""]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./
         with:
           version: ${{ matrix.version }}
@@ -46,12 +46,12 @@ jobs:
     name: windows is refused
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./
         id: run
         continue-on-error: true
         with:
-          version: v1.0.0
+          version: v1.1.0
           check-only: true
       - if: steps.run.outcome != 'failure'
         shell: bash
